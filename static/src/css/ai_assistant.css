@@ -1,0 +1,304 @@
+/* SmartProcure AI - Modern Odoo 19 Backend Styles */
+
+.sp-ai-form .o_form_sheet_bg {
+    background: #f4f6fb;
+}
+
+.sp-ai-form .o_form_sheet {
+    max-width: 1120px;
+    margin: 16px auto;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.sp-ai-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Hero Banner */
+.sp-ai-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 55%, #0f766e 100%);
+    color: #f8fafc;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+}
+
+.sp-ai-hero-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sp-ai-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #5eead4;
+}
+
+.sp-ai-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+}
+
+.sp-ai-subtitle {
+    margin: 2px 0 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.sp-ai-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sp-ai-status-ok {
+    background: rgba(16, 185, 129, 0.22);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    color: #ecfdf5;
+}
+
+.sp-ai-status-warn {
+    background: rgba(245, 158, 11, 0.25);
+    border: 1px solid rgba(252, 211, 77, 0.5);
+    color: #fffbeb;
+}
+
+/* Banners */
+.sp-ai-banner {
+    margin: 0;
+    border-radius: 10px;
+}
+
+/* Cards */
+.sp-ai-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+
+.sp-ai-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 600;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.sp-ai-card-body {
+    padding: 18px 20px;
+}
+
+/* Question Input */
+.sp-ai-question-input textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sp-ai-question-input textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+}
+
+.sp-ai-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.sp-ai-examples {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sp-ai-examples-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+    margin-right: 4px;
+}
+
+.sp-ai-chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 12px;
+    transition: all 0.15s ease;
+}
+
+.sp-ai-chip:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.sp-ai-inline-submit {
+    border-radius: 8px;
+    padding: 7px 18px;
+    font-weight: 600;
+    background: #0f766e;
+    border-color: #0f766e;
+}
+
+.sp-ai-inline-submit:hover {
+    background: #115e59;
+    border-color: #115e59;
+}
+
+.sp-ai-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* Agent Pill */
+.sp-ai-agent-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Answer */
+.sp-ai-answer-content {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #1e293b;
+}
+
+.sp-ai-answer-content .sp-ai-h3,
+.sp-ai-answer-content .sp-ai-h4,
+.sp-ai-answer-content .sp-ai-h5 {
+    margin: 14px 0 6px 0;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.sp-ai-answer-content .sp-ai-p {
+    margin: 0 0 10px 0;
+}
+
+.sp-ai-answer-content .sp-ai-list {
+    margin: 0 0 10px 0;
+    padding-left: 20px;
+}
+
+.sp-ai-answer-content .sp-ai-list li {
+    margin-bottom: 4px;
+}
+
+.sp-ai-answer-content code {
+    background: #f1f5f9;
+    color: #0f766e;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12.5px;
+}
+
+/* Recommendations Box */
+.sp-ai-recs-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+}
+
+.sp-ai-recs-title {
+    font-weight: 700;
+    font-size: 13px;
+    color: #0f766e;
+    margin-bottom: 6px;
+}
+
+.sp-ai-recs-text {
+    white-space: pre-wrap;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #134e4a;
+}
+
+/* Error Card */
+.sp-ai-error-card {
+    margin: 0;
+    border-radius: 12px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+    padding: 16px 20px;
+}
+
+.sp-ai-error-title {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.sp-ai-error-body {
+    white-space: pre-wrap;
+    font-size: 13px;
+}
+
+/* JSON Notebook Box */
+.sp-ai-json-box {
+    display: block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px;
+    border-radius: 8px;
+    max-height: 360px;
+    overflow: auto;
+    white-space: pre;
+}

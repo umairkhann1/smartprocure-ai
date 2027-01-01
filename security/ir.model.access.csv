@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_smartprocure_ai_assistant_user,smartprocure.ai.assistant.user,model_smartprocure_ai_assistant,smartprocure_ai.group_smartprocure_ai_user,1,1,1,1

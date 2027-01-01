@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_smartprocure_ai_assistant_form" model="ir.ui.view">
+        <field name="name">smartprocure.ai.assistant.form</field>
+        <field name="model">smartprocure.ai.assistant</field>
+        <field name="arch" type="xml">
+            <form string="SmartProcure AI Assistant" create="false" edit="true" delete="false" class="sp-ai-form">
+                <header>
+                    <button name="action_ask_ai"
+                            type="object"
+                            string="Ask AI"
+                            class="btn-primary sp-ai-btn-ask"
+                            icon="fa-paper-plane"/>
+                    <button name="action_clear"
+                            type="object"
+                            string="Clear"
+                            class="btn-secondary"
+                            icon="fa-eraser"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,answered"/>
+                </header>
+                <sheet>
+                    <div class="sp-ai-wrapper">
+                        <!-- Hidden helper fields for invisible expressions -->
+                        <field name="is_ai_configured" invisible="1"/>
+                        <field name="active_model_name" invisible="1"/>
+
+                        <!-- Hero Branding Header -->
+                        <div class="sp-ai-hero">
+                            <div class="sp-ai-hero-left">
+                                <div class="sp-ai-logo">
+                                    <i class="fa fa-bolt"/>
+                                </div>
+                                <div>
+                                    <h1 class="sp-ai-title">SmartProcure AI</h1>
+                                    <p class="sp-ai-subtitle">
+                                        Read-only Inventory, Procurement &amp; Supplier Assistant powered by LangGraph &amp; Gemini
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="sp-ai-hero-right">
+                                <span class="sp-ai-status-badge sp-ai-status-ok" invisible="not is_ai_configured">
+                                    <i class="fa fa-check-circle me-1"/>
+                                    <field name="config_status_message" readonly="1" nolabel="1" class="oe_inline"/>
+                                </span>
+                                <span class="sp-ai-status-badge sp-ai-status-warn" invisible="is_ai_configured">
+                                    <i class="fa fa-exclamation-triangle me-1"/>
+                                    Not Configured
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Configuration Notice Banner -->
+                        <div class="alert alert-warning sp-ai-banner" role="alert" invisible="is_ai_configured">
+                            <strong>Configuration Required:</strong>
+                            <field name="config_status_message" readonly="1" nolabel="1" class="ms-1 oe_inline"/>
+                        </div>
+
+                        <!-- Question Input Card -->
+                        <div class="sp-ai-card">
+                            <div class="sp-ai-card-header">
+                                <i class="fa fa-comments me-2"/>
+                                Ask a Question
+                            </div>
+                            <div class="sp-ai-card-body">
+                                <field name="question"
+                                       nolabel="1"
+                                       placeholder="Ask about stock levels, low-stock products, warehouses, suppliers, or purchase orders..."
+                                       class="sp-ai-question-input"/>
+                                <div class="sp-ai-actions-row">
+                                    <div class="sp-ai-examples">
+                                        <span class="sp-ai-examples-label">Try:</span>
+                                        <button name="action_example_low_stock"
+                                                type="object"
+                                                string="Low stock products"
+                                                class="btn btn-sm sp-ai-chip"/>
+                                        <button name="action_example_replenishment"
+                                                type="object"
+                                                string="Needs replenishment"
+                                                class="btn btn-sm sp-ai-chip"/>
+                                        <button name="action_example_suppliers"
+                                                type="object"
+                                                string="Suppliers for laptops"
+                                                class="btn btn-sm sp-ai-chip"/>
+                                        <button name="action_example_pending_pos"
+                                                type="object"
+                                                string="Pending POs"
+                                                class="btn btn-sm sp-ai-chip"/>
+                                        <button name="action_example_warehouses"
+                                                type="object"
+                                                string="Compare warehouses"
+                                                class="btn btn-sm sp-ai-chip"/>
+                                    </div>
+                                    <button name="action_ask_ai"
+                                            type="object"
+                                            string="Ask AI"
+                                            class="btn btn-primary sp-ai-inline-submit"
+                                            icon="fa-magic"/>
+                                </div>
+                                <div class="sp-ai-hint">
+                                    <i class="fa fa-lock me-1"/>
+                                    Strictly read-only · Uses your Odoo access rights · Never modifies or creates purchase orders
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error Banner -->
+                        <div class="alert alert-danger sp-ai-error-card" role="alert" invisible="state != 'error'">
+                            <div class="sp-ai-error-title">
+                                <i class="fa fa-times-circle me-2"/>
+                                Unable to Complete Request
+                                <span class="sp-ai-agent-pill ms-2" invisible="not agent_used">
+                                    <field name="agent_used" readonly="1" nolabel="1" class="oe_inline"/>
+                                </span>
+                            </div>
+                            <field name="error_message" readonly="1" nolabel="1" class="sp-ai-error-body"/>
+                        </div>
+
+                        <!-- Answer Card -->
+                        <div class="sp-ai-card sp-ai-answer-card" invisible="state != 'answered'">
+                            <div class="sp-ai-card-header sp-ai-answer-header">
+                                <div>
+                                    <i class="fa fa-check-circle me-2 text-success"/>
+                                    AI Response
+                                </div>
+                                <span class="sp-ai-agent-pill" invisible="not agent_used">
+                                    <i class="fa fa-sitemap me-1"/>
+                                    <field name="agent_used" readonly="1" nolabel="1" class="oe_inline"/>
+                                </span>
+                            </div>
+                            <div class="sp-ai-card-body">
+                                <div class="sp-ai-answer-content">
+                                    <field name="answer_html" readonly="1" nolabel="1"/>
+                                </div>
+
+                                <div class="sp-ai-recs-box" invisible="not recommendations">
+                                    <div class="sp-ai-recs-title">
+                                        <i class="fa fa-lightbulb-o me-2"/>
+                                        Recommendations
+                                    </div>
+                                    <field name="recommendations" readonly="1" nolabel="1" class="sp-ai-recs-text"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Grounded Data Notebook -->
+                        <notebook invisible="not response_data">
+                            <page string="Retrieved Odoo Data (JSON)" name="retrieved_data">
+                                <field name="response_data"
+                                       readonly="1"
+                                       nolabel="1"
+                                       class="sp-ai-json-box"/>
+                            </page>
+                        </notebook>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_smartprocure_ai_assistant" model="ir.actions.act_window">
+        <field name="name">AI Procurement Assistant</field>
+        <field name="res_model">smartprocure.ai.assistant</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_smartprocure_ai_assistant_form"/>
+        <field name="target">current</field>
+    </record>
+
+    <menuitem id="menu_smartprocure_ai_root"
+              name="SmartProcure AI"
+              sequence="55"
+              groups="smartprocure_ai.group_smartprocure_ai_user"/>
+
+    <menuitem id="menu_smartprocure_ai_assistant"
+              name="AI Procurement Assistant"
+              parent="menu_smartprocure_ai_root"
+              action="action_smartprocure_ai_assistant"
+              sequence="10"
+              groups="smartprocure_ai.group_smartprocure_ai_user"/>
+</odoo>
